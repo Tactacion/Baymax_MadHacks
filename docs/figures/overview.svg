@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: webcam frames and speech go through detection and a Gemini call on the laptop and come out as a spoken reply and arm commands, sent either to a Viam robot or over UDP to a Raspberry Pi that drives a uArm Swift Pro.">
+  <title>Baymax overview: camera and voice in, speech and arm moves out</title>
+  <desc>Webcam and microphone feed the vision and audio modules. The brain module sends the frame and the command to the Gemini API and gets JSON back. The reply is spoken through the speech APIs, the action goes to arm control, which talks to a Viam robot or to pi_server.py over UDP port 5005.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card -->
+  <rect x="0.5" y="0.5" width="919" height="499" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: the laptop process -->
+  <rect x="250" y="44" width="420" height="268" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="266" y="66" font-size="12" fill="#898781">on the laptop, one asyncio process</text>
+
+  <!-- row 1 -->
+  <rect x="40" y="84" width="150" height="72" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="115" y="116" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Webcam</text>
+  <text x="115" y="135" text-anchor="middle" font-size="12" fill="#52514e">640x480 or 1920x1080</text>
+
+  <rect x="270" y="84" width="150" height="72" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="345" y="116" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Vision</text>
+  <text x="345" y="135" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">modules/*vision.py</text>
+
+  <rect x="500" y="84" width="150" height="72" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="575" y="116" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Brain</text>
+  <text x="575" y="135" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">modules/*brain.py</text>
+
+  <rect x="730" y="84" width="150" height="72" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="805" y="116" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Gemini API</text>
+  <text x="805" y="135" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">gemini-2.5-flash</text>
+
+  <!-- row 2 -->
+  <rect x="40" y="220" width="150" height="72" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="115" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Microphone</text>
+  <text x="115" y="271" text-anchor="middle" font-size="12" fill="#52514e">voice commands</text>
+
+  <rect x="270" y="220" width="150" height="72" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="345" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Audio</text>
+  <text x="345" y="271" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">modules/audio.py</text>
+
+  <rect x="500" y="220" width="150" height="72" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="575" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Arm control</text>
+  <text x="575" y="271" text-anchor="middle" font-size="12" fill="#52514e">Viam client or UDP</text>
+
+  <rect x="730" y="220" width="150" height="72" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="805" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Viam robot</text>
+  <text x="805" y="271" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">adeept_arm</text>
+
+  <!-- row 3 -->
+  <rect x="270" y="356" width="150" height="72" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="345" y="388" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Speech APIs</text>
+  <text x="345" y="407" text-anchor="middle" font-size="12" fill="#52514e">Google STT, Fish Audio</text>
+
+  <rect x="500" y="356" width="150" height="72" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="575" y="388" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Pi server</text>
+  <text x="575" y="407" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">pi_server.py</text>
+
+  <rect x="730" y="356" width="150" height="72" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="805" y="388" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">uArm Swift Pro</text>
+  <text x="805" y="407" text-anchor="middle" font-size="12" fill="#52514e">SwiftAPI over USB</text>
+
+  <!-- arrows, row 1 -->
+  <line x1="190" y1="120" x2="270" y2="120" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="230" y="110" text-anchor="middle" font-size="12" fill="#52514e">frames</text>
+
+  <line x1="420" y1="102" x2="500" y2="102" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="92" text-anchor="middle" font-size="12" fill="#52514e">frame, labels</text>
+
+  <line x1="650" y1="109" x2="730" y2="109" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="690" y="99" text-anchor="middle" font-size="12" fill="#52514e">image + text</text>
+  <line x1="730" y1="131" x2="650" y2="131" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="690" y="148" text-anchor="middle" font-size="12" fill="#52514e">JSON</text>
+
+  <!-- arrows, row 2 -->
+  <line x1="190" y1="256" x2="270" y2="256" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="230" y="246" text-anchor="middle" font-size="12" fill="#52514e">audio</text>
+
+  <!-- audio -> brain: the recognised command -->
+  <polyline points="420,245 449,245 449,124 500,124" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="443" y="192" text-anchor="end" font-size="12" fill="#52514e">command</text>
+  <!-- brain -> audio: the reply to speak -->
+  <polyline points="500,146 471,146 471,267 420,267" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="477" y="192" font-size="12" fill="#52514e">reply</text>
+
+  <line x1="575" y1="156" x2="575" y2="220" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="585" y="192" font-size="12" fill="#52514e">action</text>
+
+  <line x1="650" y1="256" x2="730" y2="256" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="690" y="246" text-anchor="middle" font-size="12" fill="#52514e">joint angles</text>
+
+  <!-- arrows, row 2 to row 3 -->
+  <line x1="334" y1="292" x2="334" y2="356" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="326" y="330" text-anchor="end" font-size="12" fill="#52514e">audio, text</text>
+  <line x1="356" y1="356" x2="356" y2="292" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="364" y="330" font-size="12" fill="#52514e">text, mp3</text>
+
+  <line x1="575" y1="292" x2="575" y2="356" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="585" y="338" font-size="12" fill="#52514e">JSON, UDP :5005</text>
+
+  <line x1="650" y1="392" x2="730" y2="392" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="690" y="382" text-anchor="middle" font-size="12" fill="#52514e">SwiftAPI</text>
+
+  <!-- legend -->
+  <rect x="40" y="456" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="62" y="468" font-size="12" fill="#52514e">code in this repo</text>
+  <rect x="186" y="456" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="208" y="468" font-size="12" fill="#52514e">external service or hardware</text>
+  <rect x="396" y="456" width="14" height="14" rx="3" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="418" y="468" font-size="12" fill="#52514e">input device</text>
+</svg>
